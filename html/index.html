@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUYOKA Youtube Downloader</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="24" height="24" rx="7" fill="#6366f1"/>
+                        <path d="M10 8.5L16 12L10 15.5V8.5Z" fill="white"/>
+                    </svg>
+                </span>
+                <span class="logo-text">SUYOKA Youtube Downloader</span>
+            </div>
+            <div class="nav-actions">
+                <span class="nav-badge" id="ytdlp-status">Checking yt-dlp...</span>
+                <button class="btn btn-icon" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                </button>
+                <div class="window-controls">
+                    <button class="win-btn win-min" onclick="window.suyoka.app.minimize()" aria-label="Minimize">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                            <path d="M5 12h14"/>
+                        </svg>
+                    </button>
+                    <button class="win-btn win-max" onclick="window.suyoka.app.maximize()" aria-label="Maximize">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="4" width="16" height="16" rx="2"/>
+                        </svg>
+                    </button>
+                    <button class="win-btn win-close" onclick="window.suyoka.app.close()" aria-label="Close">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                            <path d="M6 6l12 12M6 18L18 6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <h1>Download anything, anywhere</h1>
+                    <p>Fast, reliable downloads from YouTube and thousands of other sites.</p>
+                </div>
+                <div class="hero-status" id="ytdlp-status-hero">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Checking yt-dlp...</span>
+                </div>
+            </div>
+
+            <div class="app-layout">
+                <!-- Left Panel: Controls -->
+                <div class="controls-panel">
+                    <div class="card">
+                        <h2 class="card-title">New Download</h2>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="url-input">URL</label>
+                            <div class="url-input-wrapper">
+                                <input type="text" id="url-input" class="form-input" placeholder="Paste YouTube URL or drag & drop..." autocomplete="off">
+                                <button class="btn btn-paste" onclick="pasteFromClipboard()" title="Paste from clipboard" aria-label="Paste">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="form-hint">Supports YouTube, Vimeo, TikTok, Instagram, and 1000+ sites</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Download Mode</label>
+                            <div class="mode-tabs">
+                                <button class="mode-tab active" data-mode="video" onclick="setMode('video')" aria-pressed="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="2" width="20" height="20" rx="2.18"/>
+                                        <line x1="7" y1="2" x2="7" y2="22"/>
+                                        <line x1="17" y1="2" x2="17" y2="22"/>
+                                        <line x1="2" y1="12" x2="22" y2="12"/>
+                                        <line x1="2" y1="7" x2="7" y2="7"/>
+                                        <line x1="2" y1="17" x2="7" y2="17"/>
+                                        <line x1="17" y1="17" x2="22" y2="17"/>
+                                        <line x1="17" y1="7" x2="22" y2="7"/>
+                                    </svg>
+                                    Video
+                                </button>
+                                <button class="mode-tab" data-mode="audio" onclick="setMode('audio')" aria-pressed="false">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M9 18V5l12-2v13"/>
+                                        <circle cx="6" cy="18" r="3"/>
+                                        <circle cx="18" cy="16" r="3"/>
+                                    </svg>
+                                    Audio
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="video-options">
+                            <label class="form-label" for="video-format">Video Quality</label>
+                            <select id="video-format" class="form-select">
+                                <option value="best">Best Available</option>
+                                <option value="4k">4K (2160p)</option>
+                                <option value="1440p">1440p</option>
+                                <option value="1080p">1080p HD</option>
+                                <option value="720p">720p HD</option>
+                                <option value="480p">480p</option>
+                                <option value="mp4">MP4 (Any resolution)</option>
+                                <option value="webm">WebM (Any resolution)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group hidden" id="audio-options">
+                            <label class="form-label" for="audio-format">Audio Format</label>
+                            <select id="audio-format" class="form-select">
+                                <option value="mp3">MP3</option>
+                                <option value="m4a">M4A (AAC)</option>
+                                <option value="wav">WAV (Lossless)</option>
+                                <option value="flac">FLAC (Lossless)</option>
+                                <option value="ogg">OGG</option>
+                            </select>
+
+                            <label class="form-label" for="audio-bitrate" style="margin-top: 14px;">Audio Bitrate</label>
+                            <select id="audio-bitrate" class="form-select">
+                                <option value="320">320 kbps (Highest)</option>
+                                <option value="256">256 kbps (High)</option>
+                                <option value="192" selected>192 kbps (Standard)</option>
+                                <option value="128">128 kbps (Compact)</option>
+                                <option value="custom">Custom...</option>
+                            </select>
+                            <input type="number" id="audio-bitrate-custom" class="form-input hidden" value="192" min="32" max="320" step="1" placeholder="Custom bitrate (kbps)">
+
+                            <label class="form-label" for="audio-sample-rate" style="margin-top: 14px;">Sample Rate</label>
+                            <select id="audio-sample-rate" class="form-select">
+                                <option value="44100" selected>44100 Hz (CD Quality)</option>
+                                <option value="48000">48000 Hz (Studio)</option>
+                                <option value="88200">88200 Hz (Hi-Res)</option>
+                                <option value="96000">96000 Hz (Hi-Res)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="playlist-mode">
+                                    <span class="toggle-slider"></span>
+                                </div>
+                                <span>Download as playlist</span>
+                            </label>
+                            <input type="text" id="playlist-items" class="form-input" placeholder="e.g. 1-5,7,10-" disabled style="margin-top: 10px;">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="output-folder">Save to</label>
+                            <div class="input-row">
+                                <input type="text" id="output-folder" class="form-input" value="" placeholder="Select folder...">
+                                <button class="btn btn-secondary" onclick="selectFolder()" aria-label="Browse folder">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="output-template">Filename template</label>
+                            <input type="text" id="output-template" class="form-input" value="%(title)s.%(ext)s" placeholder="%(title)s.%(ext)s">
+                            <p class="form-hint">yt-dlp template: %(title)s, %(id)s, %(ext)s, etc.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="concurrent">Concurrent Downloads</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="concurrent" class="form-input" value="2" min="1" max="10">
+                                <span class="input-unit">files</span>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn btn-secondary" onclick="addToQueue()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Add to Queue
+                            </button>
+                            <button class="btn btn-primary" onclick="downloadNow()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="5 3 19 12 5 21 5 3"/>
+                                </svg>
+                                Download Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Queue -->
+                <div class="queue-panel">
+                    <div class="card queue-card">
+                        <div class="queue-header">
+                            <div class="queue-title-group">
+                                <h2 class="card-title">Download Queue</h2>
+                                <span class="queue-count" id="queue-count">0 items</span>
+                            </div>
+                            <div class="queue-actions">
+                                <button class="btn btn-small btn-primary" onclick="startQueue()" title="Start queue" aria-label="Start queue">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                        <polygon points="5 3 19 12 5 21 5 3"/>
+                                    </svg>
+                                </button>
+                                <button class="btn btn-small btn-danger" onclick="cancelSelected()" title="Cancel selected" aria-label="Cancel selected">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="6" y="6" width="12" height="12" rx="1"/>
+                                    </svg>
+                                </button>
+                                <button class="btn btn-small btn-secondary" onclick="clearCompleted()" title="Clear completed" aria-label="Clear completed">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="18" y1="6" x2="6" y2="18"/>
+                                        <line x1="6" y1="6" x2="18" y2="18"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="queue-list" id="queue-list">
+                            <div class="empty-state" id="queue-empty">
+                                <div class="empty-icon">
+                                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7 10 12 15 17 10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                </div>
+                                <p>No downloads in queue</p>
+                                <p class="empty-hint">Paste a URL and hit Download Now to get started</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section id="license" class="license-section">
+        <div class="container">
+            <h2 class="section-title">License</h2>
+            <div class="license-grid">
+                <div class="license-card">
+                    <h3>Activate License</h3>
+                    <p class="license-hint">Enter your license key or use the master key for testing.</p>
+                    <div class="license-form">
+                        <input type="text" id="license-key-input" class="form-input" placeholder="XXXXX-XXXXX-XXXXX-XXXXX">
+                        <input type="email" id="license-email-input" class="form-input" placeholder="Email de compra">
+                        <select id="license-type-select" class="form-select">
+                            <option value="trial">Trial (14 days)</option>
+                            <option value="perpetual">Perpetual</option>
+                            <option value="subscription">Subscription</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="activateLicense()">Activate</button>
+                    </div>
+                    <div id="license-result" class="license-result"></div>
+                </div>
+
+                <div class="license-card">
+                    <h3>Validate License</h3>
+                    <p class="license-hint">Check if a license key is valid (works offline).</p>
+                    <div class="license-form">
+                        <input type="text" id="validate-key-input" class="form-input" placeholder="License key">
+                        <button class="btn btn-secondary" onclick="validateLicense()">Validate</button>
+                    </div>
+                    <div id="validate-result" class="license-result"></div>
+                </div>
+
+                <div class="license-card">
+                    <h3>Master Keys</h3>
+                    <p class="license-hint">Add a master key to unlock all features without server.</p>
+                    <div class="license-form">
+                        <input type="text" id="master-key-input" class="form-input" placeholder="Enter master key">
+                        <input type="text" id="master-name-input" class="form-input" placeholder="Key name (optional)">
+                        <button class="btn btn-secondary" onclick="addMasterKey()">Add Master Key</button>
+                    </div>
+                    <div id="master-result" class="license-result"></div>
+                </div>
+
+                <div class="license-card">
+                    <h3>My Licenses</h3>
+                    <div id="my-licenses-list" class="licenses-list">
+                        <p class="empty-state">No active licenses.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SUYOKA SOFTWARE. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../../../03_TEMPLATES/desktop-template/html/license-manager.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

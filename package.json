@@ -1,0 +1,73 @@
+{
+    "name":  "suyoka-youtube-downloader",
+    "version":  "1.0.0",
+    "description":  "SUYOKA SOFTWARE - SUYOKA Youtube Downloader - Modern HTML UI for YouTube downloads",
+    "main":  "main.js",
+    "scripts":  {
+                    "start":  "start.cmd",
+                    "build":  "electron-builder",
+                    "build:win":  "electron-builder --win",
+                    "build:mac":  "electron-builder --mac",
+                    "build:linux":  "electron-builder --linux",
+                    "postinstall":  "node tools/download-ytdlp.js",
+                    "make-icons":  "node tools/make-icons.js"
+                },
+    "author":  "SUYOKA SOFTWARE",
+    "license":  "MIT",
+    "devDependencies":  {
+                            "electron":  "27.3.2",
+                            "electron-builder":  "^24.9.1",
+                            "sharp":  "^0.35.3"
+                        },
+    "build":  {
+                  "appId":  "com.suyoka.youtube-downloader",
+                  "productName":  "SUYOKA Youtube Downloader",
+                  "directories":  {
+                                      "output":  "dist"
+                                  },
+                  "asar":  true,
+                  "asarUnpack":  [
+                                     "resources/yt-dlp/**/*"
+                                 ],
+                  "files":  [
+                                "main.js",
+                                "preload.js",
+                                "html/**/*",
+                                "package.json",
+                                "resources/**/*",
+                                "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+                                "!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
+                                "!**/node_modules/*.d.ts",
+                                "!**/node_modules/.bin",
+                                "!**/*.{iml,hprof,orig,pyc,pyo,rbc,swp,o,whl}",
+                                "!**/._*",
+                                "!**/{.DS_Store,.git,.hg,.svn,.tox,.venv,node_modules,__pycache__}"
+                            ],
+                  "win":  {
+                              "target":  [
+                                             "portable"
+                                         ],
+                              "icon":  "assets/icons/icon.ico"
+                          },
+                  "mac":  {
+                              "target":  [
+                                             "dmg",
+                                             "zip"
+                                         ],
+                              "icon":  "assets/icons/icon.png"
+                          },
+                  "linux":  {
+                                "target":  [
+                                               "AppImage",
+                                               "deb"
+                                           ],
+                                "icon":  "assets/icons/icon.png"
+                            },
+                  "nsis":  {
+                               "oneClick":  false,
+                               "allowToChangeInstallationDirectory":  true,
+                               "createDesktopShortcut":  true,
+                               "createStartMenuShortcut":  true
+                           }
+              }
+}
